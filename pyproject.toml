@@ -1,0 +1,15 @@
+[project]
+name = "comfyui-gimm-vfi-offline"
+description = "Offline-ready, memory-guarded repackaging of ComfyUI-GIMM-VFI with zero startup pip/network side effects and preflight RAM/VRAM OOM guards."
+version = "1.0.1"
+license = { file = "LICENSE" }
+dependencies = []
+
+[project.urls]
+Repository = "https://github.com/allenflux/comfyui-gimm-vfi-offline"
+Upstream = "https://github.com/kijai/ComfyUI-GIMM-VFI.git"
+
+[tool.comfy]
+PublisherId = "thirdparty"
+DisplayName = "ComfyUI-GIMM-VFI (Offline)"
+Icon = ""

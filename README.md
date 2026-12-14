@@ -1,25 +1,20 @@
-# GIMM VFI
+<h1 align="center"><img width="100%" src="docs-cn/art/header.svg" alt="GIMM-VFI · 根据帧间运动生成平滑的过渡帧"></h1>
+
+<p align="center"><a href="#catalog"><img src="docs-cn/art/catalog.svg" alt="节点索引" width="144"></a>　<a href="#install"><img src="docs-cn/art/setup.svg" alt="安装指南" width="144"></a></p>
 
 使用 GIMM-VFI 估计相邻帧之间的运动并生成过渡帧。先加载插帧模型，再接入按时间排列的图像批次，可用于提升视频流畅度或制作慢动作。
 
-[节点索引](#catalog)　·　[打包说明](PACKAGING.md)　·　[许可协议](LICENSE)　·　[原版说明](#original)
-
 ## 使用示例
 
-```mermaid
-flowchart LR
-    A["载入插帧模型"] --> B["输入连续图像"] --> C["计算帧间过渡"] --> D["输出插帧后的序列"]
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style C fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style D fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![载入插帧模型 → 输入连续图像 → 计算帧间过渡 → 输出插帧后的序列](docs-cn/art/workflow.svg)
+
+<a name="install"></a>
 
 ## 安装与定位
 
 接口参考版本 **1.0.5**　·　**2** 个节点　·　部署基线 **Linux x86_64 / Python 3.12 / ComfyUI 0.48.1**
 
-在已配置对应 Registry 的 ComfyUI 环境中，使用以下命令安装指定版本。`--no-deps` 会跳过依赖安装，运行时使用镜像和包内提供的依赖。
+配置好对应的 Registry 后，执行以下命令。`--no-deps` 会跳过依赖安装，运行时使用镜像和包内提供的依赖。
 
 ```bash
 comfy node install comfyui-gimm-vfi-offline@1.0.5 --mode local --no-deps --exit-on-fail
@@ -31,7 +26,7 @@ comfy node install comfyui-gimm-vfi-offline@1.0.5 --mode local --no-deps --exit-
 
 ## 节点索引
 
-点击节点名查看接线图。蓝色表示必填项，橙色表示可选项，绿色表示输出。`COMBO` 表示下拉选择。端口较多时，图中每组展示前四项，完整顺序见图下方的表格。
+点击节点名查看接线图。实线表示必填输入或输出，虚线表示可选输入。`COMBO` 表示下拉选择。端口较多时，图中每组展示前四项，完整顺序见图下方的表格。
 
 | 节点接线图 | 工作流 class_type | 必填 / 可选 | 输出类型 |
 |:---|:---|---:|:---|
@@ -44,17 +39,7 @@ comfy node install comfyui-gimm-vfi-offline@1.0.5 --mode local --no-deps --exit-
 
 工作流标识 `DownloadAndLoadGIMMVFIModel`　·　菜单 `GIMM-VFI`
 
-```mermaid
-flowchart LR
-    N["(Down)Load GIMMVFI Model"]
-    A["model · COMBO"] -->|必填| N
-    B["precision · COMBO<br/>torch_compile · BOOLEAN"] -->|可选| N
-    N -->|输出| Z["gimmvfi_model · GIMMVIF_MODEL"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![(Down)Load GIMMVFI Model · 接线图](docs-cn/art/node-001.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -69,17 +54,7 @@ flowchart LR
 
 工作流标识 `GIMMVFI_interpolate`　·　菜单 `PyramidFlowWrapper`
 
-```mermaid
-flowchart LR
-    N["GIMM-VFI Interpolate"]
-    A["gimmvfi_model · GIMMVIF_MODEL<br/>images · IMAGE<br/>ds_factor · FLOAT<br/>interpolation_factor · INT<br/>另有 1 项"] -->|必填| N
-    B["output_flows · BOOLEAN"] -->|可选| N
-    N -->|输出| Z["images · IMAGE<br/>flow_tensors · IMAGE"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![GIMM-VFI Interpolate · 接线图](docs-cn/art/node-002.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -91,6 +66,10 @@ flowchart LR
 | 可选 | `output_flows` | `BOOLEAN` | 布尔值 |
 | 输出 1 | `images` | `IMAGE` | 图像批次 |
 | 输出 2 | `flow_tensors` | `IMAGE` | 图像批次 |
+
+## 参考资料
+
+[打包说明](PACKAGING.md)　 / 　[许可协议](LICENSE)　 / 　[原版说明](#original)
 
 <a name="original"></a>
 
